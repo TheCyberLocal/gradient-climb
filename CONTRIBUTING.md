@@ -1,25 +1,18 @@
-# Contributing
+# Contributing and release control
 
-Develop on `dev`; `main` is stable. Keep implementation changes and scientific
-claims reviewable. Do not commit checkpoints, raw frames, videos, databases, or
-Parquet telemetry. Use immutable run directories and hashed artifact manifests.
+GradientClimb 1.0 is a concluded experiment. Fixes must preserve the frozen
+qualification record. A change to physics, scoring, observations, training,
+selection or evaluation is a new scientific version and cannot inherit the
+1.0 certificate or model checksum.
 
-Install with Python 3.11+ in an isolated environment:
+For ordinary fixes, run `python -m pytest -q`, `ruff check src tests`,
+`ruff format --check src tests`, `gradientclimb verify --replay`, and a clean
+install from the lockfile. Keep raw evidence and negative results intact.
 
-```powershell
-python -m venv .venv
-.venv/Scripts/python -m pip install -e ".[dev,train,capture]"
-.venv/Scripts/python -m pytest
-.venv/Scripts/python -m ruff check src tests scripts
-.venv/Scripts/python -m ruff format --check src tests scripts
-```
-
-For GPU experiments, install the matching official PyTorch CUDA wheel separately;
-record the actual runtime with `gradientclimb doctor`. `requirements-lock.txt`
-captures the research workstation, while `pyproject.toml` defines portable bounds.
-
-Scientific changes require a simulator/calibration version when mechanics change,
-disjoint evaluation seeds, declared prior training, and real elapsed clocks. Treat
-failed runs as data. Add regressions for substantive bugs. Do not claim real-game
-competence from simulator-only tests. Follow the boundary in the README and the
-full [research protocol](docs/methodology/qualification.md).
+The repository's release process is: develop on `dev`; review a clean,
+tested candidate; obtain green `validate` CI at the exact dev revision;
+verify `main` ancestry; fast-forward to `main` without force or protection
+bypass; verify remote main and its CI; then create an annotated version tag
+and separate release receipt. Local release packages may be prepared for
+review before these publication gates. Do not publish a model or claim
+human superiority beyond the certified evidence.

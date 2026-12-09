@@ -1,3 +1,3 @@
-"""GradientClimb: evidence-first rapid adaptive control research."""
+"""GradientClimb: an independent terrain racing and AI learning experiment."""
 
-__version__ = "0.1.0a2"
+__version__ = "1.0.0"

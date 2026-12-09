@@ -1,1 +1,0 @@
-"""Selected-environment research visualizations."""

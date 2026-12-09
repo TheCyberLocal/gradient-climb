@@ -1,5 +1,5 @@
-"""Original, uncalibrated research dynamics. No proprietary game implementation."""
+"""The single authoritative training and interactive simulation."""
 
-from .hill import SIMULATOR_VERSION, VEHICLES, VectorHillEnv
+from .hill import FEATURE_NAMES, FINISH_DISTANCE, SIMULATOR_VERSION, TERRAINS, VectorHillEnv
 
-__all__ = ["SIMULATOR_VERSION", "VEHICLES", "VectorHillEnv"]
+__all__ = ["FEATURE_NAMES", "FINISH_DISTANCE", "SIMULATOR_VERSION", "TERRAINS", "VectorHillEnv"]

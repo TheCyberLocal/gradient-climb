@@ -1,0 +1,222 @@
+[
+  {
+    "generation": 1,
+    "wall_seconds": 2.248,
+    "training_interactions": 30680,
+    "training_episodes": 40,
+    "population_mean_score": 126.355,
+    "population_best_score": 1232.034,
+    "validation_mean_score": 1621.308,
+    "validation_completion_rate": 0.667,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 2,
+    "wall_seconds": 5.717,
+    "training_interactions": 70680,
+    "training_episodes": 80,
+    "population_mean_score": 210.163,
+    "population_best_score": 1250.789,
+    "validation_mean_score": 624.416,
+    "validation_completion_rate": 0.167,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 3,
+    "wall_seconds": 8.42,
+    "training_interactions": 105640,
+    "training_episodes": 120,
+    "population_mean_score": 422.241,
+    "population_best_score": 1484.735,
+    "validation_mean_score": 706.823,
+    "validation_completion_rate": 0.167,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 4,
+    "wall_seconds": 11.034,
+    "training_interactions": 145640,
+    "training_episodes": 160,
+    "population_mean_score": 1116.32,
+    "population_best_score": 2318.25,
+    "validation_mean_score": 1158.578,
+    "validation_completion_rate": 0.333,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 5,
+    "wall_seconds": 13.233,
+    "training_interactions": 178320,
+    "training_episodes": 200,
+    "population_mean_score": 996.602,
+    "population_best_score": 2314.0,
+    "validation_mean_score": 859.409,
+    "validation_completion_rate": 0.167,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 6,
+    "wall_seconds": 15.603,
+    "training_interactions": 212920,
+    "training_episodes": 240,
+    "population_mean_score": 1180.259,
+    "population_best_score": 2320.75,
+    "validation_mean_score": 1132.873,
+    "validation_completion_rate": 0.333,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 7,
+    "wall_seconds": 18.094,
+    "training_interactions": 249320,
+    "training_episodes": 280,
+    "population_mean_score": 1370.028,
+    "population_best_score": 2317.0,
+    "validation_mean_score": 1306.122,
+    "validation_completion_rate": 0.5,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 8,
+    "wall_seconds": 20.021,
+    "training_interactions": 274720,
+    "training_episodes": 320,
+    "population_mean_score": 1793.431,
+    "population_best_score": 2315.25,
+    "validation_mean_score": 1195.175,
+    "validation_completion_rate": 0.333,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 9,
+    "wall_seconds": 21.711,
+    "training_interactions": 297040,
+    "training_episodes": 360,
+    "population_mean_score": 1713.755,
+    "population_best_score": 2319.25,
+    "validation_mean_score": 1123.007,
+    "validation_completion_rate": 0.333,
+    "selected_mean_score": 1621.308
+  },
+  {
+    "generation": 10,
+    "wall_seconds": 23.252,
+    "training_interactions": 315440,
+    "training_episodes": 400,
+    "population_mean_score": 1883.335,
+    "population_best_score": 2318.25,
+    "validation_mean_score": 1755.108,
+    "validation_completion_rate": 0.667,
+    "selected_mean_score": 1755.108
+  },
+  {
+    "generation": 11,
+    "wall_seconds": 25.987,
+    "training_interactions": 331160,
+    "training_episodes": 440,
+    "population_mean_score": 2047.251,
+    "population_best_score": 2319.0,
+    "validation_mean_score": 1045.082,
+    "validation_completion_rate": 0.333,
+    "selected_mean_score": 1755.108
+  },
+  {
+    "generation": 12,
+    "wall_seconds": 29.702,
+    "training_interactions": 347040,
+    "training_episodes": 480,
+    "population_mean_score": 2011.448,
+    "population_best_score": 2319.25,
+    "validation_mean_score": 1453.481,
+    "validation_completion_rate": 0.5,
+    "selected_mean_score": 1755.108
+  },
+  {
+    "generation": 13,
+    "wall_seconds": 33.297,
+    "training_interactions": 362840,
+    "training_episodes": 520,
+    "population_mean_score": 1901.463,
+    "population_best_score": 2319.5,
+    "validation_mean_score": 1349.981,
+    "validation_completion_rate": 0.5,
+    "selected_mean_score": 1755.108
+  },
+  {
+    "generation": 14,
+    "wall_seconds": 36.778,
+    "training_interactions": 378520,
+    "training_episodes": 560,
+    "population_mean_score": 2060.645,
+    "population_best_score": 2319.75,
+    "validation_mean_score": 1091.2,
+    "validation_completion_rate": 0.333,
+    "selected_mean_score": 1755.108
+  },
+  {
+    "generation": 15,
+    "wall_seconds": 40.407,
+    "training_interactions": 394120,
+    "training_episodes": 600,
+    "population_mean_score": 1658.785,
+    "population_best_score": 2319.75,
+    "validation_mean_score": 1758.291,
+    "validation_completion_rate": 0.667,
+    "selected_mean_score": 1758.291
+  },
+  {
+    "generation": 16,
+    "wall_seconds": 43.682,
+    "training_interactions": 409400,
+    "training_episodes": 640,
+    "population_mean_score": 2043.29,
+    "population_best_score": 2320.25,
+    "validation_mean_score": 1769.383,
+    "validation_completion_rate": 0.667,
+    "selected_mean_score": 1769.383
+  },
+  {
+    "generation": 17,
+    "wall_seconds": 47.15,
+    "training_interactions": 424640,
+    "training_episodes": 680,
+    "population_mean_score": 1836.117,
+    "population_best_score": 2320.25,
+    "validation_mean_score": 1769.383,
+    "validation_completion_rate": 0.667,
+    "selected_mean_score": 1769.383
+  },
+  {
+    "generation": 18,
+    "wall_seconds": 50.596,
+    "training_interactions": 439880,
+    "training_episodes": 720,
+    "population_mean_score": 1917.642,
+    "population_best_score": 2320.75,
+    "validation_mean_score": 1534.407,
+    "validation_completion_rate": 0.5,
+    "selected_mean_score": 1769.383
+  },
+  {
+    "generation": 19,
+    "wall_seconds": 54.325,
+    "training_interactions": 455440,
+    "training_episodes": 760,
+    "population_mean_score": 1712.198,
+    "population_best_score": 2320.25,
+    "validation_mean_score": 1769.383,
+    "validation_completion_rate": 0.667,
+    "selected_mean_score": 1769.383
+  },
+  {
+    "generation": 20,
+    "wall_seconds": 58.188,
+    "training_interactions": 470560,
+    "training_episodes": 800,
+    "population_mean_score": 1751.136,
+    "population_best_score": 2320.25,
+    "validation_mean_score": 1769.383,
+    "validation_completion_rate": 0.667,
+    "selected_mean_score": 1769.383
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "seed": 7,
+  "simulator_version": "gradientclimb-1.0.0",
+  "config": {
+    "algorithm": "linear_cem",
+    "seconds": 20.0,
+    "max_generations": 4,
+    "population": 12,
+    "train_seeds": [
+      70101,
+      70202
+    ],
+    "validation_seeds": [
+      30001,
+      30002,
+      30003,
+      30004,
+      30005,
+      30006
+    ],
+    "terrain": "rolling",
+    "max_steps": 1000
+  },
+  "wall_seconds": 9.76,
+  "cpu_seconds": 9.609,
+  "peak_process_rss_bytes": 56975360,
+  "training_interactions": 81120,
+  "training_episodes": 96,
+  "completed_generations": 4,
+  "curve": [
+    {
+      "generation": 1,
+      "wall_seconds": 1.883,
+      "training_interactions": 24000,
+      "training_episodes": 24,
+      "population_mean_score": 31.444,
+      "population_best_score": 162.291,
+      "validation_mean_score": 152.503,
+      "validation_completion_rate": 0.0,
+      "selected_mean_score": 152.503
+    },
+    {
+      "generation": 2,
+      "wall_seconds": 4.98,
+      "training_interactions": 48000,
+      "training_episodes": 48,
+      "population_mean_score": 101.37,
+      "population_best_score": 571.671,
+      "validation_mean_score": 747.148,
+      "validation_completion_rate": 0.167,
+      "selected_mean_score": 747.148
+    },
+    {
+      "generation": 3,
+      "wall_seconds": 7.58,
+      "training_interactions": 64560,
+      "training_episodes": 72,
+      "population_mean_score": 245.711,
+      "population_best_score": 571.671,
+      "validation_mean_score": 747.148,
+      "validation_completion_rate": 0.167,
+      "selected_mean_score": 747.148
+    },
+    {
+      "generation": 4,
+      "wall_seconds": 9.759,
+      "training_interactions": 81120,
+      "training_episodes": 96,
+      "population_mean_score": 368.168,
+      "population_best_score": 1123.25,
+      "validation_mean_score": 368.833,
+      "validation_completion_rate": 0.167,
+      "selected_mean_score": 747.148
+    }
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_logical": 32,
+    "numpy": "2.5.5",
+    "psutil": "7.2.2"
+  }
+}

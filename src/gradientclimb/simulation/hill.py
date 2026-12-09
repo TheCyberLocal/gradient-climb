@@ -1,8 +1,7 @@
-"""A vectorized two-contact hill vehicle surrogate, not a recreation of HCR.
+"""Original vectorized two-contact terrain racing simulation.
 
-Units are nominal metres, seconds and kilograms. Parameters are hypotheses until
-calibrated against independently measured screen trajectories. Observations are
-idealized state estimates and must not be called validated pixel observations.
+The same deterministic physics powers training, evaluation, and human play.
+Units are internal simulator metres, seconds, and nominal kilograms.
 """
 
 from __future__ import annotations
@@ -12,7 +11,8 @@ from typing import Any
 
 import numpy as np
 
-SIMULATOR_VERSION = "surrogate-0.1.0"
+SIMULATOR_VERSION = "gradientclimb-1.0.0"
+FINISH_DISTANCE = 300.0
 
 
 @dataclass(frozen=True)
@@ -53,9 +53,9 @@ VEHICLES = {
 }
 
 TERRAINS = {
-    "train": ((1.8, 1.0, 0.40), (0.085, 0.23, 0.57)),
     "rolling": ((3.4, 1.7, 0.30), (0.055, 0.16, 0.43)),
     "rough": ((2.4, 1.25, 0.75), (0.09, 0.29, 0.72)),
+    "alpine": ((3.1, 1.8, 1.05), (0.10, 0.34, 0.83)),
 }
 
 FEATURE_NAMES = (
@@ -87,7 +87,7 @@ FEATURE_NAMES = (
 
 
 class VectorHillEnv:
-    """NumPy batch environment with same-step automatic episode reset.
+    """NumPy batch environment with optional same-step automatic episode reset.
 
     Actions are integer joint states: 0=00, 1=gas, 2=brake, 3=both;
     alternatively pass a (num_envs, 2) array of independent gas/brake bits.
@@ -99,7 +99,8 @@ class VectorHillEnv:
     returned observation already contains the reset episode. Terminal states are
     in ``info['final_observation']`` with ``info['_final_observation']`` as mask.
     A time-limit truncation is distinct from physical termination for bootstraps.
-    This is intentionally a compact batch API, not a Gymnasium VectorEnv subclass.
+    With auto_reset=False, a completed episode is frozen until reset. This mode
+    is used by the interactive experience and shares every physics rule.
     """
 
     def __init__(
@@ -107,12 +108,13 @@ class VectorHillEnv:
         num_envs: int = 64,
         seed: int = 0,
         profile: str = "default",
-        terrain: str = "train",
+        terrain: str = "rolling",
         randomization: bool = False,
         stack: int = 4,
         max_steps: int = 1000,
         dt: float = 0.02,
         substeps: int = 3,
+        auto_reset: bool = True,
     ):
         if num_envs < 1 or stack < 1 or max_steps < 1 or dt <= 0 or substeps < 1:
             raise ValueError("Environment dimensions and timesteps must be positive")
@@ -121,6 +123,7 @@ class VectorHillEnv:
         self.num_envs, self.stack, self.max_steps = num_envs, stack, max_steps
         self.profile, self.terrain, self.randomization = profile, terrain, randomization
         self.dt, self.substeps = dt, substeps
+        self.auto_reset = auto_reset
         self.action_duration = dt * substeps
         self.observation_dim = len(FEATURE_NAMES) * stack
         self.config = {
@@ -133,6 +136,8 @@ class VectorHillEnv:
             "max_steps": max_steps,
             "dt": dt,
             "substeps": substeps,
+            "auto_reset": auto_reset,
+            "finish_distance": FINISH_DISTANCE,
         }
         self._rng = np.random.default_rng(seed)
         for name in (
@@ -150,6 +155,7 @@ class VectorHillEnv:
         ):
             setattr(self, name, np.zeros(num_envs, dtype=np.float64))
         self.steps = np.zeros(num_envs, dtype=np.int64)
+        self.done = np.zeros(num_envs, dtype=bool)
         self.pedals = np.zeros((num_envs, 2), dtype=np.float64)
         self.contacts = np.zeros((num_envs, 2), dtype=bool)
         self.phase = np.zeros((num_envs, 3))
@@ -195,6 +201,7 @@ class VectorHillEnv:
         self.fuel[indices] = 1
         self.next_fuel[indices] = 80
         self.steps[indices] = 0
+        self.done[indices] = False
         self.pedals[indices] = 0
         self.contacts[indices] = True
         frame = self._observe_frame()[indices]
@@ -218,6 +225,14 @@ class VectorHillEnv:
         derivative = np.sum(amp * freq * np.cos(wave), axis=-1)
         blend = 1 - np.exp(-q / 4)
         slope = derivative * blend + base * np.exp(-q / 4) / 4
+        # Narrow original heightfield features serve as rocks and launch lips.
+        # Their locations are fixed by course type; wave phases vary by seed.
+        obstacle_scale = {"rolling": 0.42, "rough": 0.72, "alpine": 0.95}[self.terrain]
+        for center in (38.0, 76.0, 118.0, 166.0, 218.0, 267.0):
+            delta = (positions - center) / 1.25
+            bump = obstacle_scale * np.exp(-0.5 * delta * delta)
+            base = base + bump
+            slope = slope - bump * delta / 1.25
         return base * blend, np.where(positions > 5, slope, 0.0)
 
     def _observe_frame(self) -> np.ndarray:
@@ -248,6 +263,8 @@ class VectorHillEnv:
     def step(
         self, actions: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict[str, Any]]:
+        if not self.auto_reset and self.done.any():
+            raise RuntimeError("Episode completed; call reset before stepping again")
         actions = np.asarray(actions)
         if actions.shape == (self.num_envs,):
             if not np.all((actions == actions.astype(int)) & (actions >= 0) & (actions <= 3)):
@@ -329,9 +346,11 @@ class VectorHillEnv:
         out_of_fuel = self.fuel <= 0
         reversed_out = self.x < -8
         stalled = self.stalled > 12
-        terminated = crash | out_of_fuel | reversed_out | stalled
+        success = self.best_x >= FINISH_DISTANCE
+        terminated = crash | out_of_fuel | reversed_out | stalled | success
         truncated = (self.steps >= self.max_steps) & ~terminated
         done = terminated | truncated
+        self.done |= done
         reward = progress * 0.1 - 0.0004 - terminated.astype(float) * 1.0
         self.return_ += reward
         self.history[:, :-1] = self.history[:, 1:]
@@ -340,7 +359,9 @@ class VectorHillEnv:
         episodes = []
         for i in np.flatnonzero(done):
             reason = (
-                "crash"
+                "finish"
+                if success[i]
+                else "crash"
                 if crash[i]
                 else "fuel"
                 if out_of_fuel[i]
@@ -355,6 +376,8 @@ class VectorHillEnv:
                     "env_index": int(i),
                     "return_": float(self.return_[i]),
                     "distance": float(self.best_x[i]),
+                    "score": float(self.score(i)),
+                    "success": bool(success[i]),
                     "length": int(self.steps[i]),
                     "seconds": float(self.steps[i] * self.action_duration),
                     "termination": reason,
@@ -369,7 +392,8 @@ class VectorHillEnv:
             "_final_observation": done.copy(),
             "simulator_version": SIMULATOR_VERSION,
         }
-        self._reset_indices(np.flatnonzero(done))
+        if self.auto_reset:
+            self._reset_indices(np.flatnonzero(done))
         return (
             self.history.reshape(self.num_envs, -1).copy(),
             reward.astype(np.float32),
@@ -377,6 +401,33 @@ class VectorHillEnv:
             truncated,
             info,
         )
+
+    def score(self, index: int = 0) -> float:
+        distance = min(float(self.best_x[index]), FINISH_DISTANCE)
+        score = 1000.0 * distance / FINISH_DISTANCE
+        if self.best_x[index] >= FINISH_DISTANCE:
+            score += 1000.0 + 500.0 * (1 - self.steps[index] / self.max_steps)
+        return round(score, 3)
+
+    def state(self, index: int = 0, *, samples: int = 100) -> dict[str, Any]:
+        """Public frame data for the browser; physics remains server authoritative."""
+        left = max(0.0, float(self.x[index]) - 7.0)
+        positions = np.linspace(left, left + 36.0, samples)
+        heights, _ = self.ground(positions[None, :], np.array([index]))
+        return {
+            "x": float(self.x[index]),
+            "y": float(self.y[index]),
+            "vx": float(self.vx[index]),
+            "theta": float(self.theta[index]),
+            "fuel": float(self.fuel[index]),
+            "distance": float(self.best_x[index]),
+            "seconds": round(float(self.steps[index] * self.action_duration), 3),
+            "steps": int(self.steps[index]),
+            "score": self.score(index),
+            "done": bool(self.done[index]),
+            "finish_distance": FINISH_DISTANCE,
+            "terrain": [[float(x), float(y)] for x, y in zip(positions, heights[0])],
+        }
 
     def render(self, index: int = 0, width: int = 960, height: int = 540):
         """Render one selected environment as a PIL image; never called by step."""
@@ -412,7 +463,7 @@ class VectorHillEnv:
             x, y = xy(wheel * self.parameters["wheelbase"][index], -0.22)
             r = scale * 0.27
             draw.ellipse((x - r, y - r, x + r, y + r), fill="#101318", outline="#b7c6d7", width=3)
-        draw.text((22, 20), "GRADIENTCLIMB | UNCALIBRATED RESEARCH SURROGATE", fill="#e2eaf7")
+        draw.text((22, 20), "GRADIENTCLIMB | ORIGINAL TERRAIN SIMULATOR", fill="#e2eaf7")
         draw.text(
             (22, 44),
             f"distance {self.best_x[index]:.1f} m  velocity {self.vx[index]:.1f} m/s  "

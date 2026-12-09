@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b25">
+  <title>GradientClimb · Challenge the model</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">∿</span><span>GRADIENT<span class="accent">CLIMB</span></span></div>
+      <a href="#findings">Research findings ↓</a>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">INDEPENDENT AI RACING EXPERIMENT <span>·</span> 01 / 03</p>
+          <h1>Can you beat a<br><em>trained driver?</em></h1>
+          <p class="lede">Pick a course, watch the model, then drive the same terrain. The physics, start, time limit and scoring rules are identical.</p>
+        </div>
+        <div class="rule-card">
+          <span>THE CHALLENGE</span>
+          <strong>300 m</strong>
+          <p>Reach the finish. A finish beats any incomplete run; faster finishes score higher.</p>
+        </div>
+      </section>
+
+      <section class="selector" aria-labelledby="course-title">
+        <div class="section-title"><div><p class="eyebrow">01 · CHOOSE</p><h2 id="course-title">Select your terrain</h2></div><span>Three fixed, repeatable courses</span></div>
+        <div class="course-grid" id="courses"></div>
+      </section>
+
+      <section class="race" aria-labelledby="race-title">
+        <div class="section-title"><div><p class="eyebrow">02 · RACE</p><h2 id="race-title">Same course. Same rules.</h2></div><button id="restart" class="restart" disabled>↺ &nbsp;Restart attempt</button></div>
+        <div class="tracks">
+          <article class="track">
+            <div class="track-head"><div><span class="dot model-dot"></span><strong>TRAINED MODEL</strong></div><span id="model-status">Select a course</span></div>
+            <canvas id="model-canvas" width="960" height="380" role="img" aria-label="Model driving on the selected terrain"></canvas>
+            <div class="metrics" id="model-metrics"><span>Distance <b>—</b></span><span>Time <b>—</b></span><span>Score <b>—</b></span></div>
+          </article>
+          <article class="track">
+            <div class="track-head"><div><span class="dot human-dot"></span><strong>YOUR RUN</strong></div><span id="human-status">Ready</span></div>
+            <canvas id="human-canvas" width="960" height="380" role="img" aria-label="Your vehicle on the selected terrain"></canvas>
+            <div class="metrics" id="human-metrics"><span>Distance <b>—</b></span><span>Time <b>—</b></span><span>Score <b>—</b></span></div>
+          </article>
+        </div>
+        <div class="controls">
+          <div class="control-copy"><strong>Drive the course</strong><span>Hold <kbd>→</kbd> or <kbd>D</kbd> to accelerate; <kbd>←</kbd> or <kbd>A</kbd> to brake. Both can be held.</span></div>
+          <div class="pedals"><button id="brake" aria-label="Hold to brake">BRAKE <small>← A</small></button><button id="gas" aria-label="Hold to accelerate">ACCELERATE <small>→ D</small></button></div>
+        </div>
+        <div class="verdict" id="verdict" role="status" aria-live="polite">Choose a course to begin.</div>
+      </section>
+
+      <section class="findings" id="findings" aria-labelledby="findings-title">
+        <p class="eyebrow">THE COMPLETED EXPERIMENT</p>
+        <h2 id="findings-title">Strong on rolling hills.<br><em>Limited beyond them.</em></h2>
+        <p>Three independent cold-start training runs ended within 90 seconds each. The frozen model finished 79% of 24 unseen rolling courses and beat all three simple baselines on mean score. Its preregistered generalization target failed.</p>
+        <div class="finding-grid">
+          <div><span>ROLLING COURSE FINISHES</span><strong>79%</strong><small>24 held-out courses</small></div>
+          <div><span>ROUGH TERRAIN MEDIAN</span><strong>27.7 m</strong><small>0% finished</small></div>
+          <div><span>ALPINE TERRAIN MEDIAN</span><strong>14.6 m</strong><small>0% finished</small></div>
+        </div>
+        <a class="report-link" href="/research">Read the final research report ↗</a>
+      </section>
+
+      <section class="method" aria-labelledby="method-title">
+        <p class="eyebrow">03 · INTERPRET</p><h2 id="method-title">What this comparison means</h2>
+        <div class="method-grid">
+          <p><strong>One simulation.</strong> Your keys and the model's four action choices reach the same Python physics engine every 0.06 seconds. Both receive the same course seed and failure rules.</p>
+          <p><strong>Different information.</strong> The model receives exact numerical motion, contact, fuel, and terrain samples up to 16 m ahead. You see the rendered landscape plus speed and fuel.</p>
+          <p><strong>A personal challenge.</strong> Your attempts stay in this browser session and are not a human study. Beating or losing to this model does not establish population-wide human ability.</p>
+        </div>
+      </section>
+    </main>
+    <footer>GradientClimb · Original simulator · Project-level research certification, not external accreditation. <a href="https://github.com/TheCyberLocal/gradient-climb" target="_blank" rel="noopener">Source ↗</a></footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

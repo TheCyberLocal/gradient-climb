@@ -1,0 +1,11 @@
+{
+  "source_fingerprint": "aaf5ba5be4b504cfdd7ee9a215fb7834b3bca200d443852b759ef3c935fde73a",
+  "files": {
+    "pyproject.toml": "6e6313740df18e63237b9938cf8c6e08d5e308d9c1c1a9e99c544f91aed78f84",
+    "research/protocol.md": "89e23967837c70ae1cafcfd09169df7b21c6028ca0b1c1c0bf4bf5d4453e5aa4",
+    "src/gradientclimb/simulation/hill.py": "3b545abf292551bb4728a1bc10b5b4e9427f09828dfc1449654d563b61e9f167",
+    "src/gradientclimb/policy.py": "79cca255328ec26b2ae31f262ba45fbe851cfe61ef8dee8c37d615edd436bdd5",
+    "src/gradientclimb/evaluation.py": "c7ebc5fc1fbe07199e49b086423c97d25bcacc1ab0cbe231990c35bbf5ff4d1f",
+    "src/gradientclimb/training.py": "9523a96e569d009e7f9effeccdd5b717f630764126a1c789e6241ce550e482fd"
+  }
+}

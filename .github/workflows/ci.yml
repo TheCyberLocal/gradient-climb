@@ -1,7 +1,7 @@
 name: validate
 on: [push, pull_request]
 jobs:
-  research-infrastructure:
+  project:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -9,9 +9,9 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
-      - run: python -m pip install -e '.[dev,train,capture]'
-      - run: python -m ruff check src tests scripts
-      - run: python -m ruff format --check src tests scripts
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check src tests
+      - run: ruff format --check src tests
       - run: python -m pytest -q
-      - run: gradientclimb experiment run --gain 0.2
+      - run: gradientclimb verify --replay
       - run: python -m compileall -q src
