@@ -14,7 +14,9 @@ jobs:
       - run: ruff check src tests
       - run: ruff format --check src tests
       - run: python -m pytest -q
-      - run: gradientclimb verify --replay
+      # Cross-platform gate reconstructs hashes, selection, statistics and criteria.
+      # Bitwise episode replay is separately recorded on the qualification workstation.
+      - run: gradientclimb verify
       - run: gradientclimb report
       - run: git diff --exit-code -- research/final-report.md research/final-report.html research/figures/learning.svg research/figures/performance.svg src/gradientclimb/web/research.html
       - run: python -m compileall -q src
