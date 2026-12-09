@@ -9,9 +9,12 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
-      - run: python -m pip install -e '.[dev]'
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install -e . --no-deps
       - run: ruff check src tests
       - run: ruff format --check src tests
       - run: python -m pytest -q
       - run: gradientclimb verify --replay
+      - run: gradientclimb report
+      - run: git diff --exit-code -- research/final-report.md research/final-report.html research/figures/learning.svg research/figures/performance.svg src/gradientclimb/web/research.html
       - run: python -m compileall -q src
