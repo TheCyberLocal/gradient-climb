@@ -350,6 +350,10 @@ The fixed final campaign used three independent CEM seeds, 20 candidates per gen
 two rolling training courses per candidate, a 90-second/20-generation maximum per run,
 and six fixed validation courses for selection. A linear policy sees 24 exact simulator
 features including velocity, pitch, contact, fuel and five terrain lookahead samples.
+The earlier PPO, checkpoint and screen-control machinery was reviewed and removed:
+for this short CPU-only campaign, vectorized CEM searched a compact controller
+without a heavy training runtime, and its JSON weights can run in the browser-backed
+demonstration without PyTorch.
 The final run was selected by mean validation score before held-out qualification.
 Its frozen model SHA-256 is `{record["model"]["sha256"]}`.
 
